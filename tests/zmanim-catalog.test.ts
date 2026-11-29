@@ -14,7 +14,7 @@ test('special-day choices use applicable time families and preserve existing cus
   const night = specialMethodChoices('night', 'getTzaisGeonim8Point5Degrees', zmanMethods);
   expect(night).toContain('getTzaisGeonim8Point5Degrees');
   expect(night).not.toContain('getSunrise');
-  const dawn = specialMethodChoices('dawn', 'itimDawn72', zmanMethods);
+  const dawn = specialMethodChoices('dawn', 'customDawn72', zmanMethods);
   expect(dawn).toContain('getAlos72');
   expect(dawn).not.toContain('getSunset');
   expect(specialMethodChoices('night', 'getSunset', zmanMethods)).toContain('getSunset');
@@ -22,7 +22,7 @@ test('special-day choices use applicable time families and preserve existing cus
 
 test('each time has its own family containing its different calculation methods', () => {
   expect(zmanGroup('getSunrise')).toBe('sunrise');
-  expect(zmanGroup('getAlos120')).toBe(zmanGroup('itimDawn72'));
+  expect(zmanGroup('getAlos120')).toBe(zmanGroup('customDawn72'));
   expect(zmanGroup('getMisheyakir11Degrees')).not.toBe(zmanGroup('getAlos72'));
   expect(zmanGroup('getMinchaKetana')).not.toBe(zmanGroup('getMinchaGedola'));
   expect(zmanGroup('getPlagHamincha')).not.toBe(zmanGroup('getMinchaKetana'));

@@ -20,9 +20,7 @@ The lockfile records the exact installed npm packages and their source origins.
 
 The KosherZmanim package metadata and repository license differ. Preserve both
 upstream notices and the exact source reference when redistributing. The app's
-two package corrections are available
-in scripts/patch-kosher-zmanim.mjs. No publisher PDF or proprietary sunrise
-table is bundled. The Itim source is cited for calculation definitions only.
+two package corrections are available in `scripts/patch-kosher-zmanim.mjs`.
 
 FullCalendar's premium source is consumed as a package dependency under its
 AGPLv3 route. Distributed desktop builds and any hosted modified application

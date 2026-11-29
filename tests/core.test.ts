@@ -117,6 +117,14 @@ describe('zmanim and settings', () => {
     expect(() => validateData({ version: 1, settings: defaultSettings(), events: [event, event] })).toThrow();
     expect(() => validateData({ version: 1, settings: { ...defaultSettings(), location: { timezone: 'Mars' } }, events: [] })).toThrow();
   });
+  test('older backups keep their daily and special-day calculation selections', () => {
+    const settings = { ...defaultSettings(), zmanMethods: ['itimShema72', 'getSunrise'],
+      endMethod: 'itimTzaisChazonIsh', fastStartMethod: 'itimDawn72', fastEndMethod: 'itimTzaisChazonIsh' };
+    const backup = { version: 1, settings, events: [] };
+    expect(validateData(backup).settings).toEqual({ ...settings, zmanMethods: ['customShema72', 'getSunrise'],
+      endMethod: 'customTzaisChazonIsh', fastStartMethod: 'customDawn72', fastEndMethod: 'customTzaisChazonIsh' });
+    expect(() => validateData({ ...backup, settings: { ...settings, zmanMethods: ['itimUnknown'] } })).toThrow('Invalid zman selection');
+  });
 });
 
 test('calendar edits preserve inclusive dates, overnight times, series and validation', () => {

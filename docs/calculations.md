@@ -5,20 +5,16 @@ The app uses KosherZmanim 0.9.0, verified against KosherJava 2.5.0 commit
 NOAA is used throughout. Full calculation precision is retained; minute-only
 display rounds to the nearest minute, while seconds display truncates subsecond precision.
 
-## Itim Labina default
+## Default zmanim
 
-Primary reference: [publisher's Emanuel 5786 edition, page 3](https://www.emanuel.muni.il/uploads/n/1758467214.8935.pdf).
-
-The preset maps dawn A/B to 19.75°/16.02°, misheyakir to 11.5°, MGA 90/72
-to symmetric 19.75°/16.02° days, and stringent Shema to 19.75° dawn through
+Luach+ calculates dawn A/B at 19.75°/16.02°, misheyakir at 11.5°, and MGA 90/72
+using symmetric 19.75°/16.02° days. Stringent Shema uses 19.75° dawn through
 6.45° nightfall. Midday is the sunrise/sunset midpoint; midnight is twelve hours
 later. Mincha gedola uses the later of half a seasonal hour or thirty minutes
 after that midpoint. Shabbos ends at 8.5°, fasts at 6.45°, and Chazon Ish
 nightfall at 9.28°. GRA methods use the library's sunrise/sunset day.
 
 Sunrise and sunset use an astronomical horizon with configurable elevation.
-Local terrain and the printed edition's half-minute markers are not included
-in these calculations.
 
 ## Upstream corrections
 

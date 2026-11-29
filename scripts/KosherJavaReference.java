@@ -9,17 +9,17 @@ public class KosherJavaReference {
         Date rise = c.isUseElevation() ? c.getSunrise() : c.getSeaLevelSunrise();
         Date set = c.isUseElevation() ? c.getSunset() : c.getSeaLevelSunset();
         switch (method) {
-            case "itimDawn90": return c.getSunriseOffsetByDegrees(109.75);
-            case "itimDawn72": return c.getSunriseOffsetByDegrees(106.02);
-            case "itimShemaStringent": return c.getSofZmanShma(c.getSunriseOffsetByDegrees(109.75), c.getTzaisGeonim6Point45Degrees());
-            case "itimShema90": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(109.75), c.getSunsetOffsetByDegrees(109.75), 3);
-            case "itimShema72": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(106.02), c.getSunsetOffsetByDegrees(106.02), 3);
-            case "itimTfila90": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(109.75), c.getSunsetOffsetByDegrees(109.75), 4);
-            case "itimTfila72": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(106.02), c.getSunsetOffsetByDegrees(106.02), 4);
-            case "itimNoon": return c.getShaahZmanisBasedZman(rise, set, 6);
-            case "itimMidnight": return ComplexZmanimCalendar.getTimeOffset(c.getShaahZmanisBasedZman(rise, set, 6), 12 * 3600000);
-            case "itimTzaisChazonIsh": return c.getSunsetOffsetByDegrees(99.28);
-            case "itimMinchaGedola":
+            case "customDawn90": return c.getSunriseOffsetByDegrees(109.75);
+            case "customDawn72": return c.getSunriseOffsetByDegrees(106.02);
+            case "customShemaStringent": return c.getSofZmanShma(c.getSunriseOffsetByDegrees(109.75), c.getTzaisGeonim6Point45Degrees());
+            case "customShema90": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(109.75), c.getSunsetOffsetByDegrees(109.75), 3);
+            case "customShema72": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(106.02), c.getSunsetOffsetByDegrees(106.02), 3);
+            case "customTfila90": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(109.75), c.getSunsetOffsetByDegrees(109.75), 4);
+            case "customTfila72": return c.getShaahZmanisBasedZman(c.getSunriseOffsetByDegrees(106.02), c.getSunsetOffsetByDegrees(106.02), 4);
+            case "customNoon": return c.getShaahZmanisBasedZman(rise, set, 6);
+            case "customMidnight": return ComplexZmanimCalendar.getTimeOffset(c.getShaahZmanisBasedZman(rise, set, 6), 12 * 3600000);
+            case "customTzaisChazonIsh": return c.getSunsetOffsetByDegrees(99.28);
+            case "customMinchaGedola":
                 Date seasonal = c.getShaahZmanisBasedZman(rise, set, 6.5);
                 Date fixed = ComplexZmanimCalendar.getTimeOffset(c.getShaahZmanisBasedZman(rise, set, 6), 1800000);
                 return seasonal == null || fixed == null ? null : (seasonal.after(fixed) ? seasonal : fixed);

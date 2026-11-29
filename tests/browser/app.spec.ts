@@ -240,11 +240,11 @@ test('long schedules scroll inside the day panel and labels contain no developer
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/');
   await page.locator('#configure-zmanim').click();
-  await expect(page.locator('#settings-zmanim')).not.toContainText(/Itim|inspired|get[A-Z]/);
+  await expect(page.locator('#settings-zmanim')).not.toContainText(/(?:custom|get)[A-Z]/);
   await page.locator('[name="zman"]').evaluateAll(inputs => inputs.forEach(input => (input as HTMLInputElement).checked = true));
   await page.locator('#settings-form [type="submit"]').click();
   expect(await page.locator('.schedule-row').count()).toBeGreaterThan(100);
-  await expect(page.locator('.schedule')).not.toContainText('Itim');
+  await expect(page.locator('.schedule')).toContainText('Dawn A · 19.75°');
   await page.locator('.times-scroll').evaluate(panel => { panel.scrollTop = panel.scrollHeight; });
   await expect(page.locator('.panel-note')).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(720);
